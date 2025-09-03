@@ -1,11 +1,16 @@
-import { Image, ScrollView, Text, View } from "react-native";
+import { Image, ScrollView, View } from "react-native";
 import { images } from "@/constants/images";
 import { icons } from "@/constants/icons";
-import { SearchBar } from "@/components";
-import { useRouter } from "expo-router";
+import { MoviesScreen } from "@/components";
+import useFetch from "@/services/useFetch";
+import { fetchMovies } from "@/services/api";
 
 export default function Index() {
-  const router = useRouter();
+  const {
+    data: movies,
+    loading: moviesLoading,
+    error: moviesError,
+  } = useFetch(() => fetchMovies({ query: "" }));
 
   return (
     <View className="flex-1 bg-primary">
@@ -16,12 +21,11 @@ export default function Index() {
         contentContainerStyle={{ minHeight: "100%", paddingBottom: 10 }}
       >
         <Image source={icons.logo} className="w-12 h-10 mt-20 mb-5 mx-auto" />
-        <View className="flex-1 mt-5">
-          <SearchBar
-            onPress={() => router.push("/search")}
-            placeholder="Search for a movie"
-          />
-        </View>
+        <MoviesScreen
+          moviesLoading={moviesLoading}
+          moviesError={moviesError}
+          movies={movies}
+        />
       </ScrollView>
     </View>
   );
