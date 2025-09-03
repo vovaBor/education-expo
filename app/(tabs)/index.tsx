@@ -2,15 +2,10 @@ import { Image, ScrollView, View } from "react-native";
 import { images } from "@/constants/images";
 import { icons } from "@/constants/icons";
 import { MoviesScreen } from "@/components";
-import useFetch from "@/services/useFetch";
-import { fetchMovies } from "@/services/api";
+import { useMovies } from "@/hooks/useMovies";
 
 export default function Index() {
-  const {
-    data: movies,
-    loading: moviesLoading,
-    error: moviesError,
-  } = useFetch(() => fetchMovies({ query: "" }));
+  const { movies, isLoading: moviesLoading, error: moviesError } = useMovies();
 
   return (
     <View className="flex-1 bg-primary">
