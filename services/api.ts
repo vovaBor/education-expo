@@ -34,3 +34,22 @@ export const fetchMovies = async ({
   const data = await response.json();
   return data.results;
 };
+
+export const fetchMovieDetails = async ({
+  movieId,
+}: {
+  movieId: string;
+}): Promise<MovieDetails> => {
+  const endpoint = `${TMDB_CONFIG.BASE_URL}/movie/${movieId}`;
+
+  const response = await fetch(endpoint, {
+    method: "GET",
+    headers: TMDB_CONFIG.headers,
+  });
+
+  if (!response.ok) {
+    throw new Error(response.statusText);
+  }
+
+  return await response.json();
+};
