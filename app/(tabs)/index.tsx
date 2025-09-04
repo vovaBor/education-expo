@@ -3,9 +3,14 @@ import { images } from "@/constants/images";
 import { icons } from "@/constants/icons";
 import { MoviesScreen } from "@/components";
 import { useMovies } from "@/hooks/useMovies";
+import { FETCH_MOVIES_TYPE } from "@/constants/api";
 
 export default function Index() {
-  const { movies, isLoading: moviesLoading, error: moviesError } = useMovies();
+  const {
+    movies,
+    isLoading: moviesLoading,
+    error: moviesError,
+  } = useMovies(FETCH_MOVIES_TYPE.TRENDING);
 
   return (
     <View className="flex-1 bg-primary">

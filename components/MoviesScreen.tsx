@@ -42,13 +42,9 @@ const MoviesScreen = ({
 
   return (
     <View className="flex-1 mt-5">
-      <SearchBar
-        onPress={() => router.push("/search")}
-        placeholder="Search for a movie"
-      />
       <>
         <Text className="text-lg text-white font-bold mt-5 mb-3">
-          Latest Movies
+          Trending Movies
         </Text>
 
         <FlatList

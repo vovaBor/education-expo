@@ -1,13 +1,22 @@
-import { Image, Text, TextInput, View } from "react-native";
+import { Image, TextInput, View } from "react-native";
 import React from "react";
 import { icons } from "@/constants/icons";
 
 interface SearchBarProps {
-  onPress: () => void;
+  onPress?: () => void;
+  onChangeText?: (text: string) => void;
   placeholder: string;
+  value?: string;
+  editable?: boolean;
 }
 
-const SearchBar = ({ placeholder, onPress }: SearchBarProps) => {
+const SearchBar = ({
+  onPress,
+  onChangeText,
+  placeholder,
+  value,
+  editable = true,
+}: SearchBarProps) => {
   return (
     <View className="flex-row items-center bg-dark-200 rounded-full px-5 py-4">
       <Image
@@ -19,10 +28,11 @@ const SearchBar = ({ placeholder, onPress }: SearchBarProps) => {
       <TextInput
         onPress={onPress}
         placeholder={placeholder}
-        value=""
-        onChangeText={() => {}}
+        value={value}
+        onChangeText={onChangeText}
         placeholderTextColor="#a8b5db"
         className="flex-1 ml-2 text-white"
+        editable={editable}
       />
     </View>
   );

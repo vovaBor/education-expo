@@ -3,12 +3,12 @@ import { fetchMovies } from "@/services/api";
 import { useMoviesStore } from "@/stores/moviesStore";
 import { useCallback } from "react";
 
-export const useMovies = () => {
+export const useMovies = (type: string) => {
   const clientState = useMoviesStore();
 
   const moviesQuery = useQuery({
-    queryKey: [clientState.searchQuery],
-    queryFn: () => fetchMovies({ query: clientState.searchQuery }),
+    queryKey: [clientState.searchQuery, type],
+    queryFn: () => fetchMovies({ type, query: clientState.searchQuery }),
     staleTime: 5 * 60 * 1000,
     retry: 2,
   });
