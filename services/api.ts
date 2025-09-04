@@ -1,20 +1,26 @@
-export const TMDB_CONFIG = {
-  BASE_URL: "https://api.themoviedb.org/3",
-  API_KEY: process.env.EXPO_PUBLIC_MOVIE_API_KEY,
-  headers: {
-    accept: "application/json",
-    Authorization: `Bearer ${process.env.EXPO_PUBLIC_MOVIE_API_KEY}`,
-  },
+import { FETCH_MOVIES_TYPE, TMDB_CONFIG } from "@/constants/api";
+
+const getMoviesEndpoint = (type: string, query?: string) => {
+  switch (type) {
+    case FETCH_MOVIES_TYPE.TRENDING:
+      return `${TMDB_CONFIG.BASE_URL}/trending/movie/week`;
+    case FETCH_MOVIES_TYPE.SEARCH:
+      return query
+        ? `${TMDB_CONFIG.BASE_URL}/search/movie?query=${encodeURIComponent(query)}`
+        : `${TMDB_CONFIG.BASE_URL}/trending/movie/week`;
+    default:
+      return `${TMDB_CONFIG.BASE_URL}/trending/movie/week`;
+  }
 };
 
 export const fetchMovies = async ({
+  type,
   query,
 }: {
   query?: string;
+  type: string;
 }): Promise<Movie[]> => {
-  const endpoint = query
-    ? `${TMDB_CONFIG.BASE_URL}/discover/movie?query=${encodeURIComponent(query)}`
-    : `${TMDB_CONFIG.BASE_URL}/discover/movie?sort_by=popularity.desc`;
+  const endpoint = getMoviesEndpoint(type, query);
 
   const response = await fetch(endpoint, {
     method: "GET",
