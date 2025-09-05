@@ -71,7 +71,14 @@ interface MovieDetails {
   vote_count: number;
 }
 
-interface TrendingCardProps {
-  movie: TrendingMovie;
-  index: number;
+interface FavoriteMovie extends Movie {
+  addedAt: string;
+}
+
+interface FavoritesState {
+  favorites: FavoriteMovie[];
+  addToFavorites: (movie: Movie) => Promise<void>;
+  removeFromFavorites: (movieId: number) => void;
+  isFavorite: (movieId: number) => boolean;
+  clearFavorites: () => void;
 }
