@@ -5,8 +5,7 @@ import {
   View,
   StyleSheet,
 } from "react-native";
-import { MovieCard, SearchBar } from "@/components/index";
-import { useRouter } from "expo-router";
+import { MovieCard } from "@/components/index";
 
 interface MoviesScreenProps {
   moviesLoading: boolean;
@@ -19,8 +18,6 @@ const MoviesScreen = ({
   moviesError,
   movies,
 }: MoviesScreenProps) => {
-  const router = useRouter();
-
   const getItemLayout = (
     data: ArrayLike<Movie> | null | undefined,
     index: number,
@@ -43,7 +40,7 @@ const MoviesScreen = ({
   return (
     <View className="flex-1 mt-5">
       <>
-        <Text className="text-lg text-white font-bold mt-5 mb-3">
+        <Text className="text-lg text-text-primary-light dark:text-text-primary-dark font-bold mt-5 mb-3">
           Trending Movies
         </Text>
 

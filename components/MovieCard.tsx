@@ -3,7 +3,7 @@ import React from "react";
 import { Link } from "expo-router";
 import { Image } from "expo-image";
 import { icons } from "@/constants/icons";
-import { FavoriteButton } from "@/components";
+import { FavoriteButton } from "./FavoriteButton";
 
 const MovieCard = (movie: Movie) => {
   const { id, poster_path, title, vote_average, release_date } = movie;
@@ -27,19 +27,22 @@ const MovieCard = (movie: Movie) => {
             transition={200}
           />
 
-          <Text className="text-sm font-bold text-white mt-2" numberOfLines={1}>
+          <Text
+            className="text-sm font-bold text-text-primary-light dark:text-text-primary-dark mt-2"
+            numberOfLines={1}
+          >
             {title}
           </Text>
 
           <View className="flex-row items-center justify-start gap-x1">
             <Image source={icons.star} style={{ width: 16, height: 16 }} />
-            <Text className="text-xs text-white font-bold uppercase">
+            <Text className="text-xs text-text-primary-light dark:text-text-primary-dark font-bold uppercase">
               {voteAverage}
             </Text>
           </View>
 
           <View>
-            <Text className="text-xs text-light-300 font-medium mt-1">
+            <Text className="text-xs text-text-primary-light dark:text-text-primary-dark font-medium mt-1">
               {releaseDate}
             </Text>
           </View>
