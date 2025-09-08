@@ -21,7 +21,7 @@ export default function FavoritesScreen() {
 
   if (!favorites.length) {
     return (
-      <SafeAreaView className="flex-1 bg-primary">
+      <SafeAreaView className="flex-1 bg-background-light dark:bg-background-dark">
         <RenderHeader />
         <FavoritesEmptyState />
       </SafeAreaView>
@@ -29,7 +29,7 @@ export default function FavoritesScreen() {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-primary px-5">
+    <SafeAreaView className="flex-1 bg-background-light dark:bg-background-dark px-5">
       <FavoritesList favorites={favorites} ListHeaderComponent={RenderHeader} />
     </SafeAreaView>
   );

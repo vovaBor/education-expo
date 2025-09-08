@@ -6,11 +6,16 @@ interface FavoritesHeaderProps {
   onClearAll: () => void;
 }
 
-export function FavoritesHeader({ favoritesCount, onClearAll }: FavoritesHeaderProps) {
+export function FavoritesHeader({
+  favoritesCount,
+  onClearAll,
+}: FavoritesHeaderProps) {
   return (
     <View className="pb-4">
       <View className="flex-row justify-between items-center mb-4">
-        <Text className="text-2xl font-bold text-white">My Favorites</Text>
+        <Text className="text-2xl font-bold text-text-primary-light dark:text-text-primary-dark">
+          My Favorites
+        </Text>
         {favoritesCount > 0 && (
           <TouchableOpacity
             onPress={onClearAll}
@@ -28,4 +33,4 @@ export function FavoritesHeader({ favoritesCount, onClearAll }: FavoritesHeaderP
       </View>
     </View>
   );
-} 
+}

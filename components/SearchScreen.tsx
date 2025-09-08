@@ -43,7 +43,7 @@ const SearchScreen = ({
         <ActivityIndicator size="large" color="$0000ff" />
       ) : (
         <>
-          <Text className="text-lg text-white font-bold mt-5 mb-3">
+          <Text className="text-lg text-text-primary-light dark:text-text-primary-dark font-bold mt-5 mb-3">
             Search Movies
           </Text>
 
