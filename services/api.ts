@@ -22,17 +22,21 @@ export const fetchMovies = async ({
 }): Promise<Movie[]> => {
   const endpoint = getMoviesEndpoint(type, query);
 
-  const response = await fetch(endpoint, {
-    method: "GET",
-    headers: TMDB_CONFIG.headers,
-  });
+  try {
+    const response = await fetch(endpoint, {
+      method: "GET",
+      headers: TMDB_CONFIG.headers,
+    });
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch movies");
+    if (!response.ok) {
+      throw new Error(`Failed to fetch movies: ${response.status} ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    return data.results;
+  } catch (error) {
+    throw error;
   }
-
-  const data = await response.json();
-  return data.results;
 };
 
 export const fetchMovieDetails = async ({
@@ -42,14 +46,19 @@ export const fetchMovieDetails = async ({
 }): Promise<MovieDetails> => {
   const endpoint = `${TMDB_CONFIG.BASE_URL}/movie/${movieId}`;
 
-  const response = await fetch(endpoint, {
-    method: "GET",
-    headers: TMDB_CONFIG.headers,
-  });
+  try {
+    const response = await fetch(endpoint, {
+      method: "GET",
+      headers: TMDB_CONFIG.headers,
+    });
 
-  if (!response.ok) {
-    throw new Error(response.statusText);
+    if (!response.ok) {
+      throw new Error(`Failed to fetch movie details: ${response.status} ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    throw error;
   }
-
-  return await response.json();
 };

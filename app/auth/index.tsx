@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
+import { View, Text, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Redirect } from 'expo-router';
 import * as Haptics from 'expo-haptics';
@@ -18,9 +18,7 @@ const AuthScreen = () => {
     isAuthenticated,
     isInitialized,
     authConfig,
-    biometricInfo,
     authenticateWithPin,
-    authenticateWithBiometric,
   } = useSession();
 
   // Show loading while auth is initializing
@@ -41,7 +39,7 @@ const AuthScreen = () => {
   }
 
   // If no auth is configured, redirect to main app
-  const hasAuthEnabled = authConfig?.isPinEnabled || authConfig?.isBiometricEnabled;
+  const hasAuthEnabled = authConfig?.isPinEnabled;
   if (!hasAuthEnabled) {
     return <Redirect href="/(tabs)" />;
   }
@@ -73,58 +71,6 @@ const AuthScreen = () => {
     } finally {
       setIsLoading(false);
     }
-  };
-
-  const handleBiometricAuth = async () => {
-    if (!biometricInfo?.isAvailable) {
-      setError('Biometric authentication not available');
-      return;
-    }
-
-    if (isLoading) return;
-
-    setIsLoading(true);
-    try {
-      const success = await authenticateWithBiometric();
-      
-      if (success) {
-        await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-        setAttemptCount(0);
-        // Navigation will happen automatically through Redirect above
-      } else {
-        await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
-      }
-    } catch (err) {
-      setError('Biometric authentication error');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const getBiometricIcon = () => {
-    if (!biometricInfo?.supportedTypes.length) return 'finger-print';
-    
-    const hasFaceId = biometricInfo.supportedTypes.some((type: string) => 
-      type.toLowerCase().includes('face') || type.toLowerCase().includes('iris')
-    );
-    
-    return hasFaceId ? 'scan' : 'finger-print';
-  };
-
-  const getBiometricText = () => {
-    if (!biometricInfo?.supportedTypes.length) return 'Use Biometric';
-    
-    const hasFingerprint = biometricInfo.supportedTypes.some((type: string) => 
-      type.toLowerCase().includes('fingerprint') || type.toLowerCase().includes('touch')
-    );
-    const hasFaceId = biometricInfo.supportedTypes.some((type: string) => 
-      type.toLowerCase().includes('face') || type.toLowerCase().includes('iris')
-    );
-
-    if (hasFaceId) return 'Use Face ID';
-    if (hasFingerprint) return 'Use Fingerprint';
-    
-    return 'Use Biometric';
   };
 
   return (
@@ -163,39 +109,6 @@ const AuthScreen = () => {
           </View>
         )}
 
-        {/* Biometric Authentication */}
-        {authConfig?.isBiometricEnabled && biometricInfo?.isAvailable && (
-          <View className="items-center">
-            {/* Separator */}
-            {authConfig?.isPinEnabled && (
-              <View className="flex-row items-center w-full mb-6">
-                <View className="flex-1 h-px bg-gray-200 dark:bg-gray-700" />
-                <Text className="mx-4 text-gray-500 dark:text-gray-400 text-sm">
-                  or
-                </Text>
-                <View className="flex-1 h-px bg-gray-200 dark:bg-gray-700" />
-              </View>
-            )}
-
-            <TouchableOpacity
-              onPress={handleBiometricAuth}
-              disabled={isLoading}
-              className="flex-row items-center justify-center py-4 px-6 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-200 dark:border-blue-800"
-              style={{ opacity: isLoading ? 0.7 : 1 }}
-            >
-              <Ionicons
-                name={getBiometricIcon()}
-                size={24}
-                color={isDark ? '#3B82F6' : '#2563EB'}
-                style={{ marginRight: 12 }}
-              />
-              <Text className="text-blue-600 dark:text-blue-400 font-medium text-base">
-                {getBiometricText()}
-              </Text>
-            </TouchableOpacity>
-          </View>
-        )}
-
         {/* Loading State */}
         {isLoading && (
           <View className="items-center mt-8">
@@ -217,7 +130,7 @@ const AuthScreen = () => {
                 style={{ marginRight: 12, marginTop: 2 }}
               />
               <Text className="text-gray-600 dark:text-gray-400 text-sm leading-5 flex-1">
-                Your data is protected with secure authentication. PIN codes are encrypted and biometric data is stored securely on your device.
+                Your data is protected with secure authentication. PIN codes are encrypted and stored securely on your device.
               </Text>
             </View>
           </View>
