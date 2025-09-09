@@ -1,10 +1,24 @@
 import React from "react";
 import { Tabs } from "expo-router";
 import { StyleSheet } from "react-native";
+import { Redirect } from "expo-router";
 import { icons } from "@/constants/icons";
 import { TabIcon } from "@/components";
+import { useSession } from "@/components/auth/AuthProvider";
 
-const _Layout = () => {
+const TabsLayout = () => {
+  const { isAuthenticated, authConfig, isInitialized } = useSession();
+
+  if (!isInitialized) {
+    return null;
+  }
+
+  const hasAuthEnabled = authConfig?.isPinEnabled;
+
+  if (hasAuthEnabled && !isAuthenticated) {
+    return <Redirect href="/auth" />;
+  }
+
   return (
     <Tabs
       screenOptions={{
@@ -57,8 +71,6 @@ const _Layout = () => {
   );
 };
 
-export default _Layout;
-
 const styles = StyleSheet.create({
   tabBarItemStyle: {
     width: "100%",
@@ -78,3 +90,5 @@ const styles = StyleSheet.create({
     borderColor: "#0F0D23",
   },
 });
+
+export default TabsLayout;
