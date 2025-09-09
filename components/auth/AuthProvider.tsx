@@ -5,14 +5,10 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isInitialized: boolean;
   authConfig: any;
-  biometricInfo: any;
   authenticateWithPin: (pin: string) => Promise<boolean>;
-  authenticateWithBiometric: () => Promise<boolean>;
   enablePin: (pin: string) => Promise<void>;
   disablePin: () => Promise<void>;
   changePin: (oldPin: string, newPin: string) => Promise<boolean>;
-  enableBiometric: () => Promise<boolean>;
-  disableBiometric: () => Promise<void>;
   logout: () => Promise<void>;
 }
 

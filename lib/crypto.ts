@@ -33,11 +33,11 @@ export const validatePin = (
   pin: string,
 ): { isValid: boolean; error?: string } => {
   if (pin.length !== 4) {
-    return { isValid: false, error: "PIN должен содержать ровно 4 цифры" };
+    return { isValid: false, error: "PIN must contain exactly 4 digits" };
   }
 
   if (!/^\d+$/.test(pin)) {
-    return { isValid: false, error: "PIN должен содержать только цифры" };
+    return { isValid: false, error: "PIN must contain only digits" };
   }
 
   return { isValid: true };

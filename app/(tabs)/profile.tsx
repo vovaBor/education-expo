@@ -64,9 +64,7 @@ const Profile = () => {
         <View className="mt-8 px-4">
           <View className="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-lg">
             <Text className="text-text-secondary-light dark:text-text-secondary-dark text-xs leading-5">
-              ℹ️ Security settings help protect your data. PIN code and
-              biometric authentication provide an additional layer of protection
-              when accessing the app. PIN will be requested on each app restart.
+              ℹ️ Security settings help protect your data. PIN code authentication provides an additional layer of protection when accessing the app. PIN will be requested on each app restart.
             </Text>
           </View>
         </View>

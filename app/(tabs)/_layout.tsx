@@ -13,8 +13,7 @@ const TabsLayout = () => {
     return null;
   }
 
-  const hasAuthEnabled =
-    authConfig?.isPinEnabled || authConfig?.isBiometricEnabled;
+  const hasAuthEnabled = authConfig?.isPinEnabled;
 
   if (hasAuthEnabled && !isAuthenticated) {
     return <Redirect href="/auth" />;

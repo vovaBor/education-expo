@@ -1,7 +1,6 @@
 import { create } from 'zustand';
-import { AuthStore, AuthConfig, BiometricInfo, AuthMethod } from '@/types/auth';
+import { AuthStore, AuthConfig, AuthMethod } from '@/types/auth';
 import { SecureStorageService } from '@/services/secureStorage';
-import { BiometricService } from '@/services/biometricService';
 import { hashPin, verifyPin, validatePin, logSecurityEvent } from '@/lib/crypto';
 
 /**
@@ -12,7 +11,6 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
   isAuthenticated: false,
   isInitialized: false,
   authConfig: null,
-  biometricInfo: null,
 
   // Initialization
   initializeAuth: async () => {
@@ -22,30 +20,18 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
         return;
       }
 
-      const [authConfig, biometricInfo] = await Promise.all([
-        SecureStorageService.getAuthConfig(),
-        BiometricService.getBiometricInfo(),
-      ]);
+      const authConfig = await SecureStorageService.getAuthConfig();
 
       set({
         authConfig: authConfig || {
           isPinEnabled: false,
-          isBiometricEnabled: false,
         },
-        biometricInfo,
         isInitialized: true,
       });
     } catch (error) {
       set({
         authConfig: {
           isPinEnabled: false,
-          isBiometricEnabled: false,
-        },
-        biometricInfo: {
-          isAvailable: false,
-          isEnrolled: false,
-          hasHardware: false,
-          supportedTypes: [],
         },
         isInitialized: true,
       });
@@ -56,7 +42,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
   checkAuthStatus: async () => {
     const { authConfig, isAuthenticated } = get();
     
-    if (!authConfig?.isPinEnabled && !authConfig?.isBiometricEnabled) {
+    if (!authConfig?.isPinEnabled) {
       set({ isAuthenticated: true });
       return;
     }
@@ -76,7 +62,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
       const { authConfig } = get();
       const now = Date.now();
       
-      // Проверка блокировки
+      // Check if account is locked
       if (authConfig?.lockedUntil && now < authConfig.lockedUntil) {
         throw new Error('Too many failed attempts. Try again later.');
       }
@@ -90,7 +76,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
       const isValid = await verifyPin(pin, pinData.hash, pinData.salt);
       
       if (isValid) {
-        // Сброс счетчика неудачных попыток при успешной авторизации
+        // Reset failed attempts counter on successful authentication
         const updatedConfig = {
           ...authConfig,
           failedAttempts: 0,
@@ -107,13 +93,13 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
         logSecurityEvent('pin_auth_success', true);
         return true;
       } else {
-        // Увеличение счетчика неудачных попыток
+        // Increment failed attempts counter
         const failedAttempts = (authConfig?.failedAttempts || 0) + 1;
         const updatedConfig = {
           ...authConfig,
           failedAttempts,
           lastFailedAttempt: now,
-          // Блокировка на 5 минут после 5 неудачных попыток
+          // Lock for 5 minutes after 5 failed attempts
           lockedUntil: failedAttempts >= 5 ? now + (5 * 60 * 1000) : undefined,
         } as AuthConfig;
         
@@ -131,29 +117,10 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     }
   },
 
-  // Biometric authentication
-  authenticateWithBiometric: async (): Promise<boolean> => {
-    try {
-      const success = await BiometricService.authenticate();
-      
-      if (success) {
-        set({ isAuthenticated: true });
-        logSecurityEvent('biometric_auth_success', true);
-        return true;
-      }
-      
-      logSecurityEvent('biometric_auth_failed', false);
-      return false;
-    } catch (error) {
-      logSecurityEvent('biometric_auth_error', false, { error: error instanceof Error ? error.message : 'Unknown error' });
-      return false;
-    }
-  },
-
   // Enable PIN
   enablePin: async (pin: string): Promise<void> => {
     try {
-      // Валидация PIN-кода
+      // Validate PIN code
       const validation = validatePin(pin);
       if (!validation.isValid) {
         throw new Error(validation.error || 'Invalid PIN');
@@ -166,7 +133,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
         ...get().authConfig,
         isPinEnabled: true,
         pinHash: hash,
-        // Сброс счетчиков при установке нового PIN
+        // Reset counters when setting new PIN
         failedAttempts: 0,
         lastFailedAttempt: undefined,
         lockedUntil: undefined,
@@ -217,65 +184,6 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
       return true;
     } catch (error) {
       return false;
-    }
-  },
-
-  // Enable biometric authentication
-  enableBiometric: async (): Promise<boolean> => {
-    try {
-      const biometricInfo = await BiometricService.getBiometricInfo();
-      
-      if (!biometricInfo.isAvailable) {
-        throw new Error('Biometric authentication is not available');
-      }
-
-      // Check availability through authentication attempt
-      const canAuthenticate = await BiometricService.authenticate(
-        'Confirm enabling biometric authentication'
-      );
-      
-      if (!canAuthenticate) {
-        return false;
-      }
-
-      await SecureStorageService.setBiometricEnabled(true);
-      
-      const newConfig = {
-        ...get().authConfig,
-        isBiometricEnabled: true,
-        biometricType: biometricInfo.supportedTypes[0] || 'unknown',
-      } as AuthConfig;
-      
-      await SecureStorageService.saveAuthConfig(newConfig);
-      
-      // After enabling biometric, user is considered authenticated
-      set({ 
-        authConfig: newConfig,
-        biometricInfo,
-        isAuthenticated: true
-      });
-      
-      return true;
-    } catch (error) {
-      return false;
-    }
-  },
-
-  // Disable biometric authentication
-  disableBiometric: async (): Promise<void> => {
-    try {
-      await SecureStorageService.setBiometricEnabled(false);
-      
-      const newConfig = {
-        ...get().authConfig,
-        isBiometricEnabled: false,
-        biometricType: undefined,
-      } as AuthConfig;
-      
-      await SecureStorageService.saveAuthConfig(newConfig);
-      set({ authConfig: newConfig });
-    } catch (error) {
-      throw new Error('Failed to disable biometric authentication');
     }
   },
 

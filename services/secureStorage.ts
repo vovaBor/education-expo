@@ -9,7 +9,6 @@ const STORAGE_KEYS = {
   AUTH_CONFIG: "auth_config",
   PIN_HASH: "pin_hash",
   PIN_SALT: "pin_salt",
-  BIOMETRIC_ENABLED: "biometric_enabled",
 } as const;
 
 export class SecureStorageService {
@@ -92,18 +91,5 @@ export class SecureStorageService {
     }
   }
 
-  static async setBiometricEnabled(enabled: boolean): Promise<void> {
-    try {
-      await SecureStore.setItemAsync(
-        STORAGE_KEYS.BIOMETRIC_ENABLED,
-        enabled.toString(),
-        {
-          keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
-        },
-      );
-    } catch (error) {
-      console.error("Failed to set biometric enabled:", error);
-      throw new Error("Failed to save biometric settings");
-    }
-  }
+
 }
