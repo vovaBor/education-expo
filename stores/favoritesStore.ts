@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Image } from "expo-image";
+import { notificationService } from "@/services/notificationService";
 
 export const useFavoritesStore = create<FavoritesState>()(
   persist(
@@ -17,6 +18,8 @@ export const useFavoritesStore = create<FavoritesState>()(
         set((state) => ({
           favorites: [favoriteMovie, ...state.favorites],
         }));
+
+        await notificationService.sendFavoriteAddedNotification(movie.title);
 
         try {
           const imagesToPreload: string[] = [];

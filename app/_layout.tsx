@@ -4,6 +4,8 @@ import "react-native-reanimated";
 import "./globals.css";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { AuthProvider } from "@/components/auth/AuthProvider";
+import { useNotifications } from "@/hooks/useNotifications";
+import { useEffect } from "react";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -28,6 +30,8 @@ export default function RootLayout() {
 }
 
 function RootStack() {
+ useNotifications();
+
   return (
     <Stack>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
