@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="9cc51373-68c1-4dd1-adec-6a9848b4adbd" name="Changes" comment="Delete Biometric">
+      <change afterPath="$PROJECT_DIR$/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/hooks/useNotifications.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/notificationService.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app.json" beforeDir="false" afterPath="$PROJECT_DIR$/app.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/_layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/_layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/stores/favoritesStore.ts" beforeDir="false" afterPath="$PROJECT_DIR$/stores/favoritesStore.ts" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="auth-pin" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 2
+}</component>
+  <component name="ProjectId" id="325qYxIM7hL7kBQKjzWrXXjmH7b" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "javascript.nodejs.core.library.configured.version": "21.7.3",
+    "javascript.nodejs.core.library.typings.version": "22.13.13",
+    "last_opened_file_path": "/Users/username/projects/my-app",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.stylelint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.stylelint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_interpreter_path": "/Users/username/.nvm/versions/node/v21.7.3/bin/node",
+    "nodejs_package_manager_path": "npm",
+    "prettierjs.PrettierConfiguration.Package": "/Users/username/projects/my-app/node_modules/prettier",
+    "settings.editor.selected.configurable": "preferences.general",
+    "ts.external.directory.path": "/Users/username/projects/my-app/node_modules/typescript/lib",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/app/(tabs)" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-1d06a55b98c1-0b3e54e931b4-JavaScript-WS-241.17011.90" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="9cc51373-68c1-4dd1-adec-6a9848b4adbd" name="Changes" comment="" />
+      <created>1742988936803</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1742988936803</updated>
+      <workItem from="1742988940208" duration="40000" />
+      <workItem from="1756720834251" duration="4299000" />
+      <workItem from="1756728138581" duration="100752000" />
+      <workItem from="1757420778687" duration="8572000" />
+    </task>
+    <task id="LOCAL-00001" summary="Start">
+      <option name="closed" value="true" />
+      <created>1756722986162</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1756722986162</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Deleted vscode">
+      <option name="closed" value="true" />
+      <created>1756723207023</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1756723207023</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Set up Nativewind">
+      <option name="closed" value="true" />
+      <created>1756734209849</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1756734209849</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Routing &amp; Navigation">
+      <option name="closed" value="true" />
+      <created>1756806397814</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1756806397814</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Customize App Icon &amp; Search Bar">
+      <option name="closed" value="true" />
+      <created>1756818496923</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1756818496923</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Custom Hook &amp; Fetch &amp; Display Movies">
+      <option name="closed" value="true" />
+      <created>1756898126187</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1756898126187</updated>
+    </task>
+    <task id="LOCAL-00007" summary="TanStack Query &amp; Zustand">
+      <option name="closed" value="true" />
+      <created>1756904601845</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1756904601845</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Search Screen">
+      <option name="closed" value="true" />
+      <created>1756976398320</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1756976398320</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Search Screen">
+      <option name="closed" value="true" />
+      <created>1756976481082</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1756976481082</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Movie Details Screen">
+      <option name="closed" value="true" />
+      <created>1756982964329</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1756982964329</updated>
+    </task>
+    <task id="LOCAL-00011" summary="Favorites Screen">
+      <option name="closed" value="true" />
+      <created>1757064306881</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1757064306881</updated>
+    </task>
+    <task id="LOCAL-00012" summary="Theme">
+      <option name="closed" value="true" />
+      <created>1757320571779</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1757320571779</updated>
+    </task>
+    <task id="LOCAL-00013" summary="test">
+      <option name="closed" value="true" />
+      <created>1757408765069</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1757408765069</updated>
+    </task>
+    <task id="LOCAL-00014" summary="Add auth">
+      <option name="closed" value="true" />
+      <created>1757420581337</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1757420581337</updated>
+    </task>
+    <task id="LOCAL-00015" summary="Delete Biometric">
+      <option name="closed" value="true" />
+      <created>1757421186383</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1757421186383</updated>
+    </task>
+    <task id="LOCAL-00016" summary="Delete Biometric">
+      <option name="closed" value="true" />
+      <created>1757422401971</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1757422401971</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Start" />
+    <MESSAGE value="Deleted vscode" />
+    <MESSAGE value="Set up Nativewind" />
+    <MESSAGE value="Routing &amp; Navigation" />
+    <MESSAGE value="Customize App Icon &amp; Search Bar" />
+    <MESSAGE value="Custom Hook &amp; Fetch &amp; Display Movies" />
+    <MESSAGE value="TanStack Query &amp; Zustand" />
+    <MESSAGE value="Search Screen" />
+    <MESSAGE value="Movie Details Screen" />
+    <MESSAGE value="Favorites Screen" />
+    <MESSAGE value="Theme" />
+    <MESSAGE value="test" />
+    <MESSAGE value="Add auth" />
+    <MESSAGE value="Delete Biometric" />
+    <option name="LAST_COMMIT_MESSAGE" value="Delete Biometric" />
+  </component>
+</project>
